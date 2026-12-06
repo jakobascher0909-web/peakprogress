@@ -2,7 +2,7 @@
 Persönlicher Fitness-Tracker als Web-App (PWA) mit 52-Wochen-Jahresplan.
 
 - Wochen folgen automatisch dem Kalender (Start = Montag der ersten Nutzung)
-- Jeder Wochentag hat ein eigenes Programm (Mo–Sa Training, So aktive Erholung)
+- 3 feste Trainingstage (Mo, Mi, Fr), Di/Do Ruhetage, Sa/So optional
 - Geräte: Laufband, Rudergerät, Crosstrainer (optional), Kurzhanteln, Körpergewicht
 - Eigener Bereich für das Gewichtsprotokoll
 - Daten bleiben lokal im Browser (localStorage), Backup per JSON-Export

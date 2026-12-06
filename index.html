@@ -47,10 +47,11 @@ details.ex summary{cursor:pointer;color:#c9bfff;font-size:13px;margin:8px 0}deta
 .yeargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.yeargrid .weekbtn{margin:0;padding:8px 0;text-align:center;font-size:13px}.yeargrid .weekbtn.d1{background:#2a2f63}.yeargrid .weekbtn.d2{background:#33508a}.yeargrid .weekbtn.d3{background:#157a68;color:#fff}.yeargrid .weekbtn.now{outline:2px solid #4ee1c1}
 .weekrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #293750}.weekrow:last-child{border:0}.weekrow.is-today{background:#8b5cf61a;border-radius:12px;padding-left:8px;padding-right:8px}
 .eq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.eq .pill{font-size:11px}
+.daycard.is-rest{opacity:.8;border-left-color:#5b6b86}.daycard.is-opt{border-left-color:#7a8fb3}.daycard.is-rest.is-today{opacity:1}
 </style></head>
 <body><main class="wrap">
 <header class="hero">
-<div class="eyebrow">DEIN PERSÖNLICHER FITNESSCOACH · JAHRESPLAN</div><h1>▲ PeakProgress</h1><p>Jede Woche ein bisschen stärker – in einem Jahr ein ganzes Stück fitter.</p>
+<div class="eyebrow">DEIN PERSÖNLICHER FITNESSCOACH · JAHRESPLAN</div><h1>▲ PeakProgress</h1><p>3 Einheiten pro Woche, ausreichend Erholung – in einem Jahr ein ganzes Stück fitter.</p>
 <div class="stats"><div class="stat"><span class="eyebrow">AKTUELLE WOCHE</span><strong id="heroWeek">Woche 1/52</strong></div><div class="stat"><span class="eyebrow">EINHEITEN ERLEDIGT</span><strong id="heroDone">0</strong></div></div>
 <div class="progress"><span id="overallBar"></span></div><div class="muted" style="color:#d5e7ff" id="heroPhase"></div></header>
 <nav class="nav">
@@ -61,14 +62,14 @@ details.ex summary{cursor:pointer;color:#c9bfff;font-size:13px;margin:8px 0}deta
 <div class="row"><h2>Dein Dashboard</h2><span class="pill" id="todayDate"></span></div>
 <div class="grid">
 <div class="card"><div class="muted">HEUTE GEPLANT</div><h2 id="todayTitle">Dein Tag</h2><div class="muted" id="todayDuration"></div></div>
-<div class="card"><div class="muted">WOCHENZIEL</div><div style="font-size:28px;font-weight:800"><span id="weekCount">0</span>/6</div><div class="muted">Einheiten Mo–Sa (So = Erholung)</div></div></div>
+<div class="card"><div class="muted">WOCHENZIEL</div><div style="font-size:28px;font-weight:800"><span id="weekCount">0</span>/3</div><div class="muted">Trainingstage: Mo, Mi, Fr</div></div></div>
 <div class="card"><h2>Deine heutige Aufgabe</h2><div class="eq" id="todayEq"></div><div id="todayTasks"></div><button id="todayStart" class="btn primary full">Training starten →</button></div>
 <div class="card"><h2>📅 Diese Woche</h2><div id="weekOverview"></div></div>
 <div class="card"><h2>Wie fühlst du dich?</h2><div class="grid"><button class="btn mood" data-mood="good">🚀 Motiviert</button><button class="btn mood" data-mood="ok">🙂 Ganz okay</button><button class="btn mood" data-mood="low">😴 Keine Lust</button><button class="btn mood" data-mood="tired">🪫 Erschöpft</button></div><div id="moodMessage" class="notice" style="margin-top:10px">Du musst nicht perfekt sein. Starte mit einem kleinen Schritt.</div><button id="miniWorkout" class="btn full">10-Minuten-Version starten</button></div>
 <div class="card"><h2>🍽️ Essensidee für heute</h2><div id="todayFood"></div><button class="btn full" data-goto="food">Alle Tagesideen ansehen</button></div>
 </section>
 
-<section id="page-training" class="hidden"><h2>Dein Jahresplan · 52 Wochen</h2><p class="muted">Der Plan folgt dem Kalender: Die aktuelle Woche ist automatisch vorgewählt und jeder Tag hat ein eigenes Programm. Wähle leichte bis mittlere Gewichte und höre bei Schmerzen auf.</p>
+<section id="page-training" class="hidden"><h2>Dein Jahresplan · 52 Wochen</h2><p class="muted">Der Plan folgt dem Kalender: Die aktuelle Woche ist automatisch vorgewählt. Du trainierst nur 3-mal pro Woche (Mo, Mi, Fr) – dazwischen erholt sich dein Körper und wird stärker. Sa und So sind freiwillige Extras. Wähle leichte bis mittlere Gewichte und höre bei Schmerzen auf.</p>
 <div class="field"><label>Trainingswoche</label><select id="weekSelect"></select></div><div id="weekFocus" class="notice"></div>
 <div id="runner" class="card hidden"><div class="row"><span class="pill" id="runName"></span><button id="closeRunner" class="btn">Schließen ✕</button></div><div class="progress"><span id="runBar"></span></div><div class="muted" style="text-align:center" id="runPosition"></div><div class="runner-panel" style="text-align:center;border-radius:18px;padding:20px;margin-top:10px"><div id="runEmoji" style="font-size:36px">🏋️</div><h2 id="runExercise"></h2><div id="runDetail"></div><div id="repBadge" class="rep-badge hidden"></div><div id="runnerInstruction" class="runner-instruction"><b>So geht die Übung</b><span id="runHowTo"></span></div><div id="timer" class="timer hidden">00:30</div><div id="timerHint" class="muted"></div></div><div id="timerButtons" class="grid hidden" style="margin-top:10px"><button id="timerStart" class="btn primary">▶ Start</button><button id="timerReset" class="btn">↺ Neu starten</button></div><div id="timerConfirm" class="notice hidden" style="margin-top:10px">Timer beendet. Hast du die Übung tatsächlich gemacht? Der Timer kann das nicht selbst erkennen.</div><button id="stepDone" class="btn primary full">✓ Übung erledigt</button><div class="grid"><button id="prevStep" class="btn full">← Zurück</button><button id="nextStep" class="btn full">Weiter →</button></div></div>
 <div id="sessions"></div>
@@ -107,13 +108,14 @@ const fmtS=s=>s<60?s+' Sek.':(s%60===0?(s/60)+' Min.':Math.floor(s/60)+' Min. '+
 /* ---------- Zustand ---------- */
 const WEEKS=52,DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const DAYNAMES={Mo:'Montag',Di:'Dienstag',Mi:'Mittwoch',Do:'Donnerstag',Fr:'Freitag',Sa:'Samstag',So:'Sonntag'};
-const defaultState=()=>({planVersion:2,start:iso(mondayOf(new Date())),done:{},logs:[],weights:[]});
+const defaultState=()=>({planVersion:3,start:iso(mondayOf(new Date())),done:{},logs:[],weights:[]});
 let state=defaultState(),run=null,tick=null,remaining=0,runKey='',runWeek=1,runDay='';
 try{
   const saved=JSON.parse(localStorage.getItem('peakprogress-v1')||'null');
   if(saved&&typeof saved==='object'){
     state=Object.assign(defaultState(),saved);
-    if(saved.planVersion!==2){state.planVersion=2;state.start=iso(mondayOf(new Date()));state.done={}} // alter 8-Wochen-Plan -> neuer Jahresplan ab dieser Woche
+    if(!saved.planVersion||saved.planVersion<2){state.start=iso(mondayOf(new Date()));state.done={}} // alter 8-Wochen-Plan -> Jahresplan ab dieser Woche
+    state.planVersion=3;
   }
 }catch(e){}
 if(!Array.isArray(state.logs))state.logs=[];
@@ -204,78 +206,58 @@ stretch:'Langsam und ohne Schmerz in die Dehnung gehen: Oberschenkel vorne/hinte
 const WARM=(w,gear)=>mins('Aufwärmen: '+gear,'5 Minuten locker',5,'🚶',gear==='Rudergerät'?G.row:gear.indexOf('Crosstrainer')>=0?G.cross:G.walk);
 const COOL=()=>mins('Dehnen & Abkühlen','3 Minuten sanft dehnen',3,'🌿',G.stretch);
 
-/* ---- Montag: Beine & Po ---- */
+/* ---- Wochenstruktur: 3 feste Trainingstage + Ruhetage + optionale Extras ---- */
+const DAYTYPE={Mo:'train',Di:'rest',Mi:'train',Do:'rest',Fr:'train',Sa:'opt',So:'opt'};
+const REQUIRED=DAYS.filter(d=>DAYTYPE[d]==='train');
+
+/* ---- Montag: Kraft A – Beine, Druck & Zug ---- */
 function Mo(c){const{ph,sets,reps}=c;
   const sq=[['Kniebeugen','🦵',G.squat],['Goblet-Kniebeugen','🦵',G.goblet],['Goblet-Kniebeugen mit 2 Sek. Pause unten','🦵',G.goblet],['Bulgarische Split-Kniebeugen','🦵',G.bulg]][ph-1];
-  const lg=[['Rückwärts-Ausfallschritte',G.lunge],['Rückwärts-Ausfallschritte mit Hanteln',G.lunge],['Gehende Ausfallschritte mit Hanteln',G.walklunge],['Step-ups mit Hanteln (hohe Stufe)',G.stepup]][ph-1];
-  const gl=[['Glute Bridges',G.glute],['Glute Bridges mit Hantel auf der Hüfte',G.glute],['Einbeinige Glute Bridge',G.glute1],['Einbeinige Glute Bridge mit Hantel',G.glute1]][ph-1];
-  return{name:'Beine & Po',gear:['Kurzhanteln','Körpergewicht','Laufband'],items:[
-    WARM(c.w,'Laufband'),
-    rep(sq[0],sets,reps,sq[1],sq[2],ph===4),
-    rep(lg[0],sets,ph===4?'8–10':ph===3?'8–10':'8–12',ph===4?'🪜':'🦵',lg[1],true),
-    rep(gl[0],sets,ph<3?'10–15':'8–12','🦵',gl[1],ph>=3),
-    ...(ph>=3?[rep('Sumo-Kniebeugen mit Hantel',sets,'8–12','🦵',G.sumo)]:[]),
-    rep(ph>=2?'Wadenheben mit Hanteln':'Wadenheben',sets,'12–20','🦶',G.calf),
-    hold('Wandsitz',c.de?2:ph>=3?3:2,rnd(c.Y(20,60),5),'⏱️',G.wall),
-    COOL()]}}
-
-/* ---- Dienstag: Laufband ---- */
-function Di(c){const{ph,w}=c;let main,extra=[];
-  if(ph===1){const m=Math.round(c.Q(15,25));main=mins('Zügiges Gehen mit Tempowechseln',m+' Minuten · alle 3 Minuten 30 Sekunden schneller',m,'🏃',G.fastwalk)}
-  else if(ph===2){const R=Math.max(4,Math.round(c.Q(5,8))),jog=rnd(c.Q(60,120),15),wk=rnd(c.de?120:c.Q(120,75),15),t=R*(jog+wk);
-    main=tim('Intervalle: Traben & Gehen',R+' × ('+fmtS(jog)+' traben + '+fmtS(wk)+' gehen) = '+fmtS(t),t,'🏃',G.jogwalk)}
-  else if(ph===3){const m=Math.round(c.Q(12,22));main=mins('Lockerer Dauerlauf',m+' Minuten im Gesprächstempo (oder Gehen mit Steigung, falls Laufen noch zu fordernd ist)',m,'🏃',G.jog)}
-  else{const m=Math.round(c.Q(22,32));main=mins('Dauerlauf mit 4 flotteren Minuten',m+' Minuten locker · darin 4 × 1 Minute etwas schneller',m,'🏃',G.jogpush)}
-  return{name:'Laufband-Ausdauer',gear:['Laufband'],items:[mins('Aufwärmen: Laufband','5 Minuten locker gehen',5,'🚶',G.walk),main,mins('Auslaufen','4 Minuten locker gehen',4,'🌿',G.walk),COOL()]}}
-
-/* ---- Mittwoch: Oberkörper & Rumpf ---- */
-function Mi(c){const{ph,sets,reps}=c;
   const push=ph<=2?['Kurzhantel-Floor-Press',reps,'🏋️',G.press]:ph===3?['Liegestütze mit erhöhten Händen','8–12','💪',G.pushup]:['Liegestütze (Boden)','6–12','💪',G.pushup];
   const pull=ph<=2?['Einarmiges Rudern',reps,'💪',G.rowone]:ph===3?['Vorgebeugtes Rudern (beidarmig)',reps,'💪',G.rowtwo]:['Einarmiges Rudern mit 2 Sek. Pause oben',reps,'💪',G.rowhold];
-  const items=[WARM(c.w,'Rudergerät'),
+  const gl=[['Glute Bridges',G.glute],['Glute Bridges mit Hantel auf der Hüfte',G.glute],['Einbeinige Glute Bridge',G.glute1],['Einbeinige Glute Bridge mit Hantel',G.glute1]][ph-1];
+  return{name:'Kraft A: Beine, Druck & Zug',gear:['Kurzhanteln','Körpergewicht','Laufband (Aufwärmen)'],items:[
+    WARM(c.w,'Laufband'),
+    rep(sq[0],sets,reps,sq[1],sq[2],ph===4),
     rep(push[0],sets,push[1],push[2],push[3],false),
     rep(pull[0],sets,pull[1],pull[2],pull[3],ph<=2||ph===4),
-    rep('Schulterdrücken',sets,reps,'💪',G.shoulder),
-    rep('Reverse Flys (hintere Schulter)',2,'12–15','💪',G.fly),
-    rep('Bizepscurls',sets>2?2:sets,'10–12','💪',G.bicep)];
-  if(ph>=2)items.push(rep('Trizepsstrecken über Kopf',2,'10–12','💪',G.tricep));
-  items.push(hold('Plank',c.de?2:3,rnd(c.Y(20,60),5),'🧱',G.plank));
-  items.push(ph<=2?rep('Dead Bug',2,'8–10','🧱',G.dead,true):hold('Seitstütz',2,rnd(c.Y(15,40),5),'🧱',G.sideplank,' je Seite'));
-  items.push(COOL());
-  return{name:'Oberkörper & Rumpf',gear:['Kurzhanteln','Körpergewicht','Rudergerät'],items}}
-
-/* ---- Donnerstag: Rudergerät ---- */
-function Do(c){const{ph}=c;let main;
-  if(ph===1){const m=Math.round(c.Q(8,15));main=mins('Rudern: Technik & Dauer',m+' Minuten ruhig und gleichmäßig',m,'🚣',G.row)}
-  else if(ph===2){const R=Math.max(4,Math.round(c.Q(4,6))),t=R*120;main=tim('Rudern: Intervalle',R+' × (1 Min. kräftig + 1 Min. locker) = '+fmtS(t),t,'🚣',G.rowint)}
-  else if(ph===3){const R=Math.max(4,Math.round(c.Q(4,6))),t=R*180;main=tim('Rudern: längere Intervalle',R+' × (2 Min. zügig + 1 Min. locker) = '+fmtS(t),t,'🚣',G.rowint)}
-  else{const m=Math.round(c.Q(18,25));main=mins('Rudern: Ausdauer mit Zwischenspurts',m+' Minuten gleichmäßig · alle 5 Minuten 1 Minute kräftiger',m,'🚣',G.rowint)}
-  return{name:'Rudern & Rumpf',gear:['Rudergerät','Körpergewicht'],items:[
-    mins('Aufwärmen: Rudergerät','5 Minuten locker, die ersten 2 nur Arme und Oberkörper',5,'🚣',G.row),main,
-    rep('Bird Dog',2,'8–10','🧱',G.bird,true),
+    rep(gl[0],sets,ph<3?'10–15':'8–12','🦵',gl[1],ph>=3),
     hold('Plank',c.de?2:3,rnd(c.Y(20,60),5),'🧱',G.plank),
-    rep(c.ph>=3?'Dead Bug mit Hantel':'Dead Bug',2,'8–10','🧱',G.dead,true),
     COOL()]}}
 
-/* ---- Freitag: Ganzkörper & Balance ---- */
+/* ---- Mittwoch: Ausdauer (Laufband und Rudergerät im Wechsel) ---- */
+function treadMain(c){const{ph}=c;
+  if(ph===1){const m=Math.round(c.Q(15,25));return mins('Zügiges Gehen mit Tempowechseln',m+' Minuten · alle 3 Minuten 30 Sekunden schneller',m,'🏃',G.fastwalk)}
+  if(ph===2){const R=Math.max(4,Math.round(c.Q(5,8))),jog=rnd(c.Q(60,120),15),wk=rnd(c.de?120:c.Q(120,75),15),t=R*(jog+wk);
+    return tim('Intervalle: Traben & Gehen',R+' × ('+fmtS(jog)+' traben + '+fmtS(wk)+' gehen) = '+fmtS(t),t,'🏃',G.jogwalk)}
+  if(ph===3){const m=Math.round(c.Q(12,22));return mins('Lockerer Dauerlauf',m+' Minuten im Gesprächstempo (oder Gehen mit Steigung, falls Laufen noch zu fordernd ist)',m,'🏃',G.jog)}
+  const m=Math.round(c.Q(22,32));return mins('Dauerlauf mit 4 flotteren Minuten',m+' Minuten locker · darin 4 × 1 Minute etwas schneller',m,'🏃',G.jogpush)}
+function rowMain(c){const{ph}=c;
+  if(ph===1){const m=Math.round(c.Q(8,15));return mins('Rudern: Technik & Dauer',m+' Minuten ruhig und gleichmäßig',m,'🚣',G.row)}
+  if(ph===2){const R=Math.max(4,Math.round(c.Q(4,6))),t=R*120;return tim('Rudern: Intervalle',R+' × (1 Min. kräftig + 1 Min. locker) = '+fmtS(t),t,'🚣',G.rowint)}
+  if(ph===3){const R=Math.max(4,Math.round(c.Q(4,6))),t=R*180;return tim('Rudern: längere Intervalle',R+' × (2 Min. zügig + 1 Min. locker) = '+fmtS(t),t,'🚣',G.rowint)}
+  const m=Math.round(c.Q(18,25));return mins('Rudern: Ausdauer mit Zwischenspurts',m+' Minuten gleichmäßig · alle 5 Minuten 1 Minute kräftiger',m,'🚣',G.rowint)}
+function Mi(c){
+  if(c.w%2===1)return{name:'Ausdauer: Laufband',gear:['Laufband','Crosstrainer (Alternative)'],items:[mins('Aufwärmen: Laufband','5 Minuten locker gehen',5,'🚶',G.walk),treadMain(c),mins('Auslaufen','4 Minuten locker gehen',4,'🌿',G.walk),COOL()]};
+  return{name:'Ausdauer: Rudergerät',gear:['Rudergerät','Crosstrainer (Alternative)'],items:[mins('Aufwärmen: Rudergerät','5 Minuten locker, die ersten 2 nur Arme und Oberkörper',5,'🚣',G.row),rowMain(c),COOL()]}}
+
+/* ---- Freitag: Kraft B – Hüfte, Schulter & Balance ---- */
 function Fr(c){const{ph,sets,reps}=c;
   const hg=ph<=2?['Rumänisches Kreuzheben',G.rdl,false]:['Einbeiniges Rumänisches Kreuzheben',G.rdl1,true];
   const st=[['Step-ups auf niedrige Stufe',G.stepup],['Step-ups mit Hanteln',G.stepup],['Seitliche Ausfallschritte mit Hanteln',G.sidelunge],['Gehende Ausfallschritte mit Hanteln',G.walklunge]][ph-1];
-  const pu=ph<=2?['Kurzhantel-Floor-Press',reps,G.press]:['Liegestütze mit 3 Sek. Tempo','6–10',G.pushupT];
-  const rw=ph<=2?['Vorgebeugtes Rudern (beidarmig)',G.rowtwo,false]:['Einarmiges Rudern',G.rowone,true];
-  return{name:'Ganzkörper & Balance',gear:['Kurzhanteln','Körpergewicht','Crosstrainer/Laufband'],items:[
+  return{name:'Kraft B: Hüfte, Schulter & Balance',gear:['Kurzhanteln','Körpergewicht','Crosstrainer/Laufband (Aufwärmen)'],items:[
     WARM(c.w,'Crosstrainer oder Laufband'),
     rep(hg[0],sets,ph<=2?'8–12':'8–10','🏋️',hg[1],hg[2]),
     rep(st[0],sets,'8–10','🪜',st[1],true),
-    rep(pu[0],sets,pu[1],'💪',pu[2]),
-    rep(rw[0],sets,reps,'💪',rw[1],rw[2]),
+    rep('Schulterdrücken',sets,reps,'💪',G.shoulder),
+    rep('Reverse Flys (hintere Schulter)',2,'12–15','💪',G.fly),
+    ph<=2?rep('Bird Dog',2,'8–10','🧱',G.bird,true):hold('Seitstütz',2,rnd(c.Y(15,40),5),'🧱',G.sideplank,' je Seite'),
     hold(ph>=3?'Einbeinstand auf Kissen':'Einbeinstand',2,rnd(c.Y(20,45),5),'⚖️',G.balance,' je Seite'),
-    rep('Bird Dog',2,'8–10','🧱',G.bird,true),
     COOL()]}}
 
-/* ---- Samstag: Athletik-Zirkel ---- */
+/* ---- Samstag: optionaler Bonus-Zirkel ---- */
 function Sa(c){const{ph}=c;
-  const rounds=Math.max(2,([2,3,3,4][ph-1])-(c.de?1:0)),work=rnd(c.Y(30,45),5);
+  const rounds=c.de?2:[2,2,3,3][ph-1],work=rnd(c.Y(30,45),5);
   const st=[
     [ph>=3?'Squat Jumps (weich landen)':'Kniebeugen (zügig)','🦵',ph>=3?G.jump:G.squat],
     [ph>=3?'Skater-Schritte':'Hampelmänner','🏃',ph>=3?G.skater:G.hampel],
@@ -283,34 +265,39 @@ function Sa(c){const{ph}=c;
     ['Bergsteiger (Mountain Climbers)','🔥',G.climber],
     ['Rudern mit Hanteln im Wechsel','💪',G.dbrow]];
   const items=[WARM(c.w,'Crosstrainer oder Laufband')],ov=[['Aufwärmen','5 Minuten Crosstrainer oder Laufband']];
-  st.forEach(s=>ov.push([s[0],work+' Sekunden Arbeit · 20 Sekunden Pause']));
-  ov.splice(1,0,['Zirkel',rounds+' Runden · 5 Stationen hintereinander']);
-  for(let r=1;r<=rounds;r++)st.forEach(s=>items.push(tim(s[0]+' · Runde '+r+'/'+rounds,work+' Sekunden Vollgas mit guter Technik · danach 20 Sekunden Pause',work,s[1],s[2])));
-  items.push(mins('Ausfahren: Crosstrainer/Rudergerät','5 Minuten ganz locker',5,'🌿',G.cross));
-  items.push(COOL());ov.push(['Ausfahren & Dehnen','8 Minuten']);
-  return{name:'Athletik-Zirkel',gear:['Körpergewicht','Kurzhanteln','Crosstrainer (optional)'],items,overview:ov}}
+  ov.push(['Zirkel',rounds+' Runden · 5 Stationen hintereinander · '+work+' Sekunden Arbeit, 20 Sekunden Pause']);
+  st.forEach(s=>ov.push([s[0],'Station']));
+  for(let r=1;r<=rounds;r++)st.forEach(s=>items.push(tim(s[0]+' · Runde '+r+'/'+rounds,work+' Sekunden mit guter Technik · danach 20 Sekunden Pause',work,s[1],s[2])));
+  items.push(COOL());ov.push(['Abkühlen & Dehnen','3 Minuten']);
+  return{name:'Bonus: Athletik-Zirkel (optional)',gear:['Körpergewicht','Kurzhanteln','Crosstrainer (optional)'],items,overview:ov}}
 
-/* ---- Sonntag: aktive Erholung ---- */
-function So(c){const m=rnd(c.Y(20,45),5);
-  return{name:'Aktive Erholung',gear:['Draußen / zu Hause'],items:[
+/* ---- Sonntag: optionale aktive Erholung ---- */
+function So(c){const m=rnd(c.Y(15,30),5);
+  return{name:'Spaziergang & Dehnen (optional)',gear:['Draußen / zu Hause'],items:[
     mins('Spaziergang an der frischen Luft',m+' Minuten lockeres Gehen – Handy weg, Kopf frei',m,'🌲',G.walk),
-    tim('Katze-Kuh','1 Minute langsam bewegen',60,'🐈',G.cat),
-    tim('Kindhaltung','45 Sekunden ruhig atmen',45,'🧘',G.child),
     tim('Hüftbeuger-Dehnung','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.hipflex),
     tim('Oberschenkelrückseite dehnen','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.hamstr),
-    tim('Brust & Schulter dehnen','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.chest),
-    tim('Rückenlage-Drehung','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.twist)]}}
+    tim('Brust & Schulter dehnen','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.chest)]}}
+
+/* ---- Dienstag & Donnerstag: Ruhetage ---- */
+function Ruhe(c){
+  return{name:'Ruhetag',gear:['Pause'],items:[
+    tim('Katze-Kuh','1 Minute langsam bewegen',60,'🐈',G.cat),
+    tim('Kindhaltung','45 Sekunden ruhig atmen',45,'🧘',G.child),
+    tim('Rückenlage-Drehung','1 Minute · je 30 Sekunden pro Seite',60,'🧘',G.twist)],
+    overview:[['Heute Pause!','Dein Körper wird in der Erholung stärker – nicht im Training. Schlafen, essen, Schule, Freunde.'],['Optional: 3 Minuten Dehnen','Katze-Kuh, Kindhaltung, Rückenlage-Drehung']]}}
+const Di=Ruhe,Do=Ruhe;
 
 const BUILD={Mo,Di,Mi,Do,Fr,Sa,So};
 const est=items=>{let s=0;items.forEach(x=>{const n=x[5]||1;s+=x[2]==='timer'?x[3]*n+(n-1)*20+15:n*105+30});return Math.max(5,Math.round(s/300)*5)};
-function planFor(day,w){const c=ctx(w),s=BUILD[day](c);s.day=day;s.week=w;s.duration='ca. '+est(s.items)+' Min.';return s}
+function planFor(day,w){const c=ctx(w),s=BUILD[day](c);s.day=day;s.week=w;s.type=DAYTYPE[day];s.duration='ca. '+est(s.items)+' Min.';return s}
 const overviewOf=s=>s.overview||s.items.map(x=>[x[0],x[1]]);
 function weekFocus(w){const c=ctx(w);
   const t=['Technik sauber lernen: wähle ein Gewicht, bei dem du noch 2–3 Wiederholungen übrig hättest.','Steigere die Wiederholungen um 1–2 oder nimm die Hanteln etwas schwerer – aber nur bei guter Technik.','Stärkste Woche des Blocks: Alle Sätze am oberen Ende der Wiederholungen, wenn du dich gut erholt fühlst.','Entlastungswoche: weniger Sätze und kürzere Zeiten. Dein Körper wird in dieser Woche stärker, weil er sich erholt.'][c.wi];
   return'Phase '+c.phase.n+' · '+c.phase.name+' · Woche '+w+'/52 – '+t}
 
 /* ---------- Anzeige ---------- */
-const sessionsDoneInWeek=w=>DAYS.slice(0,6).filter(d=>state.done[key(d,w)]).length;
+const sessionsDoneInWeek=w=>REQUIRED.filter(d=>state.done[key(d,w)]).length;
 const totalDone=()=>Object.values(state.done).filter(Boolean).length;
 function renderTop(){
   const w=curWeek(),c=ctx(w),di=DAYS.indexOf(todayDay());
@@ -320,8 +307,11 @@ function renderTop(){
   $('weekCount').textContent=sessionsDoneInWeek(w);$('statDone').textContent=totalDone();$('statLogs').textContent=state.logs.length}
 function gearPills(s){return s.gear.map(g=>'<span class="pill">'+escapeHtml(g)+'</span>').join('')}
 function statusOf(day,w){const d=dateOf(w,day),t=parse(today()),done=!!state.done[key(day,w)];
+  const type=DAYTYPE[day];
   if(done)return{cls:'is-done',txt:'✓ Erledigt'};
-  if(d.getTime()===t.getTime())return{cls:'is-today',txt:'Heute'};
+  if(type==='rest')return{cls:'is-rest'+(d.getTime()===t.getTime()?' is-today':''),txt:d.getTime()===t.getTime()?'Heute: Ruhetag':'Ruhetag'};
+  if(d.getTime()===t.getTime())return{cls:'is-today',txt:type==='opt'?'Heute · optional':'Heute'};
+  if(type==='opt')return{cls:'is-opt',txt:'Optional'};
   if(d<t)return{cls:'is-past',txt:'Nicht geschafft'};
   return{cls:'',txt:'Geplant'}}
 function renderToday(){
@@ -330,8 +320,8 @@ function renderToday(){
   $('todayTitle').textContent=DAYNAMES[day]+': '+s.name;$('todayDuration').textContent=s.duration+(state.done[key(day,w)]?' · ✓ erledigt':'');
   $('todayEq').innerHTML=gearPills(s);
   $('todayTasks').innerHTML=overviewOf(s).map(x=>'<div class="exercise"><b>'+escapeHtml(x[0])+'</b><div class="muted">'+escapeHtml(x[1])+'</div></div>').join('');
-  $('todayStart').textContent=day==='So'?'Erholungs-Programm starten →':'Geführtes Training starten →';
-  $('weekOverview').innerHTML=DAYS.map(d=>{const p=planFor(d,w),st=statusOf(d,w);return'<div class="weekrow '+(d===day?'is-today':'')+'"><div><b>'+d+'</b> · '+escapeHtml(p.name)+'<div class="muted">'+fmtDate(dateOf(w,d))+' · '+p.duration+'</div></div><span class="pill">'+st.txt+'</span></div>'}).join('');
+  $('todayStart').textContent=s.type==='rest'?'Optional: 3 Minuten dehnen →':s.type==='opt'?'Optionales Programm starten →':'Geführtes Training starten →';
+  $('weekOverview').innerHTML=DAYS.map(d=>{const p=planFor(d,w),st=statusOf(d,w);return'<div class="weekrow '+(d===day?'is-today':'')+'"><div><b>'+d+'</b> · '+escapeHtml(p.name)+'<div class="muted">'+fmtDate(dateOf(w,d))+(p.type==='rest'?' · frei':' · '+p.duration)+'</div></div><span class="pill">'+st.txt+'</span></div>'}).join('');
   const f=foods[(new Date().getDay()+6)%7];
   $('todayFood').innerHTML='<div class="foodrow"><b>Frühstück:</b> '+f[1]+'</div><div class="foodrow"><b>Mittagessen:</b> '+f[2]+'</div><div class="foodrow"><b>Jause:</b> '+f[3]+'</div><div class="foodrow"><b>Abendessen:</b> '+f[4]+'</div>'}
 function renderSessions(){
@@ -341,7 +331,7 @@ function renderSessions(){
   $('sessions').innerHTML=DAYS.map(day=>{const s=planFor(day,w),st=statusOf(day,w),done=!!state.done[key(day,w)],cls=st.cls;
     return'<div class="card daycard '+cls+'"><div class="row"><div><h2>'+DAYNAMES[day]+': '+escapeHtml(s.name)+'</h2><div class="muted">'+fmtDate(dateOf(w,day))+' · '+s.duration+'</div></div><span class="pill">'+st.txt+'</span></div><div class="eq">'+gearPills(s)+'</div>'
     +'<details class="ex"><summary>Übungen ansehen ('+overviewOf(s).length+')</summary>'+overviewOf(s).map(x=>'<div class="exercise"><b>'+escapeHtml(x[0])+'</b><div class="muted">'+escapeHtml(x[1])+'</div></div>').join('')+'</details>'
-    +'<div class="grid"><button class="btn primary" data-open="'+day+'">Einheit starten</button><button class="btn" data-mark="'+day+'">'+(done?'Als offen markieren':'Einheit abhaken')+'</button></div></div>'}).join('');
+    +'<div class="grid"><button class="btn primary" data-open="'+day+'">'+(s.type==='rest'?'Dehnen (optional)':'Einheit starten')+'</button><button class="btn" data-mark="'+day+'">'+(done?'Als offen markieren':'Einheit abhaken')+'</button></div></div>'}).join('');
   $('sessions').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openRun(planFor(b.dataset.open,w),w,b.dataset.open));
   $('sessions').querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{const k=key(b.dataset.mark,w);state.done[k]=!state.done[k];save();renderSessions();renderToday();renderProgress()})}
 function renderWeekSelect(){
@@ -364,7 +354,7 @@ function renderProgress(){
   $('history').innerHTML=state.logs.length?state.logs.slice().reverse().slice(0,200).map((l,i)=>'<div class="exercise"><div class="row"><b>'+escapeHtml(l.name)+'</b><button class="btn" data-logdel="'+i+'">Löschen</button></div><div class="muted">'+escapeHtml(l.date)+' · '+escapeHtml(l.sets)+' Sätze · '+escapeHtml(l.reps)+' · '+(l.weight||0)+' kg</div>'+(l.notes?'<div>'+escapeHtml(l.notes)+'</div>':'')+'</div>').join(''):'Noch keine Einträge.';
   $('history').querySelectorAll('[data-logdel]').forEach(b=>b.onclick=()=>{state.logs.splice(state.logs.length-1-Number(b.dataset.logdel),1);save();renderProgress()});
   const cur=curWeek();
-  $('yearGrid').innerHTML=Array.from({length:WEEKS},(_,i)=>{const w=i+1,n=DAYS.filter(d=>state.done[key(d,w)]).length;return'<button class="weekbtn '+(n>=5?'d3':n>=3?'d2':n>=1?'d1':'')+(w===cur?' now':'')+'" data-w="'+w+'" title="'+n+' Einheiten">'+w+'</button>'}).join('');
+  $('yearGrid').innerHTML=Array.from({length:WEEKS},(_,i)=>{const w=i+1,n=REQUIRED.filter(d=>state.done[key(d,w)]).length;return'<button class="weekbtn '+(n>=3?'d3':n>=2?'d2':n>=1?'d1':'')+(w===cur?' now':'')+'" data-w="'+w+'" title="'+n+' von 3 Trainingseinheiten">'+w+'</button>'}).join('');
   $('yearGrid').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('weekSelect').value=b.dataset.w;page('training')});
   renderTop()}
 function page(p){['today','training','food','weight','progress'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
@@ -422,7 +412,7 @@ $('weightDate').value=today();
 $('saveWeight').onclick=()=>{const v=Number(String($('weightValue').value).replace(',','.'));if(!v||v<=0){toast('Bitte einen gültigen Wert eintragen.');return}state.weights.push({date:$('weightDate').value||today(),value:v});save();renderWeight();$('weightValue').value='';toast('Gewicht gespeichert.')};
 $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='peakprogress-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('importButton').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||typeof v!=='object'||!Array.isArray(v.logs))throw Error();state=Object.assign(defaultState(),v);if(v.planVersion!==2){state.planVersion=2;state.start=iso(mondayOf(new Date()));state.done={}}if(!Array.isArray(state.weights))state.weights=[];save();renderAll();toast('Backup importiert.')}catch(err){toast('Datei konnte nicht als PeakProgress-Backup gelesen werden.')}e.target.value=''};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||typeof v!=='object'||!Array.isArray(v.logs))throw Error();state=Object.assign(defaultState(),v);if(!v.planVersion||v.planVersion<2){state.start=iso(mondayOf(new Date()));state.done={}}state.planVersion=3;if(!Array.isArray(state.weights))state.weights=[];save();renderAll();toast('Backup importiert.')}catch(err){toast('Datei konnte nicht als PeakProgress-Backup gelesen werden.')}e.target.value=''};
 const restart=()=>{if(confirm('Den Jahresplan ab dieser Woche neu starten? Abgehakte Einheiten werden zurückgesetzt, dein Protokoll und Gewicht bleiben erhalten.')){state.start=iso(mondayOf(new Date()));state.done={};save();renderAll();toast('Neuer Jahresplan gestartet.')}};
 $('restartPlan').onclick=restart;$('restartPlanNow').onclick=restart;
 $('resetData').onclick=()=>{if(confirm('Alle PeakProgress-Daten löschen? Exportiere zuerst ein Backup, wenn du die Daten behalten möchtest.')){state=defaultState();save();renderAll();toast('Daten zurückgesetzt.')}};

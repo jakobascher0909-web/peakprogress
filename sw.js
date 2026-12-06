@@ -1,4 +1,4 @@
-const CACHE_NAME = 'peakprogress-v4';
+const CACHE_NAME = 'peakprogress-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
